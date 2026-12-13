@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+No functional change. README rewritten as the project README (banner, status, install, what to expect, limitations).
+
 ## 0.1.0-alpha.2
 
 No functional change. The distribution repository is now `claude-announcer`; install commands in the README use the new name.

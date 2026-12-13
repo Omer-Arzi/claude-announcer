@@ -1,41 +1,46 @@
-# Announcer (alpha 0.1.0-alpha.2)
+<p align="center">
+  <img src="assets/announcer.png" alt="Claude Announcer: real-time, concise updates for Claude Code." width="100%">
+</p>
 
-Short, passive notes about what Claude Code is doing: installs, warnings, errors and, on Sonnet, decisions and omissions Claude chooses to report. Text only. It observes; it never changes what Claude does, never asks for permission, and sends nothing anywhere.
+A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-## Install
+**Status:** private alpha (`0.1.0-alpha.3`). English only.
 
-This repository is private: Claude Code needs git access to it (for example `gh auth login`).
+- Passive: never rewrites, blocks or delays events
+- No extra model calls
+- No network or telemetry
+- Token overhead is measured and capped (about 0.6 to 2.9 percent on Sonnet)
 
-```
+## Installation
+
+This repository is private: git must be authenticated with access to it (for example `gh auth login`).
+
+```sh
 claude plugin marketplace add Omer-Arzi/claude-announcer
 claude plugin install announcer@announcer
-```
 
-In a session: `/plugin marketplace add Omer-Arzi/claude-announcer` then `/plugin install announcer@announcer`.
-
-## Update, uninstall
-
-```
+# update (restart afterwards)
 claude plugin marketplace update announcer
 claude plugin update announcer@announcer
+
+# uninstall
 claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Restart Claude Code after installing or updating. To go back to an earlier build, see the repository tags; the maintainers re-release the earlier build under a higher version, because updates only move forward.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.3`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 
-- **Every model:** a muted, labelled row for notable events: a package installed, a deprecation or compatibility warning, a failing install, build or test, and a correction when one resolves. Routine commands stay silent, and what Claude already said is not repeated.
-- **Sonnet only (experimental):** Claude may also announce progress, a trade-off, a significant decision or something it leaves out, through a display-only `announce` tool. On other models this part is switched off.
-- Measured overhead of the experimental part: about 0.6 to 2.9 percent of a session's usage.
-- English only for now.
+- **Every model:** a muted, labelled row for a package installed, a deprecation or compatibility warning, a failing install, build or test, and a correction when one resolves. An error still unresolved when the session ends is announced then; a failure that is quickly retried stays silent. Routine commands stay silent and what Claude already said is not repeated.
+- **Sonnet only (experimental):** Claude may also announce progress, a trade-off, a significant decision or something it leaves out, through a display-only `announce` tool. Haiku, Opus and other models do not get it.
 
 ## Limitations
 
 - This is locally executed code. The bundle is minified, which makes it compact, not secret: minification does not prevent copying or reverse engineering, and it runs with your Claude Code privileges.
 - Paraphrases can slip past duplicate detection, so a row may repeat what Claude just said.
-- A failure that is still unresolved when a session ends is announced at the end; a failure that is quickly retried stays silent.
-- Alpha: expect rough edges. Report them to the maintainers.
+- Alpha: expect rough edges.
 
-MIT licensed (see `LICENSE`).
+## License
+
+[MIT](LICENSE)
