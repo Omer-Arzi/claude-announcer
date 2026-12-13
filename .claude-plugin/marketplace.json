@@ -11,7 +11,7 @@
       "name": "announcer",
       "source": "./",
       "description": "Passive, text-only, event-driven announcements for Claude Code. Observes; never influences execution.",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0-alpha.2",
       "license": "MIT",
       "category": "productivity",
       "keywords": [

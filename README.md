@@ -1,4 +1,4 @@
-# Announcer (alpha 0.1.0-alpha.1)
+# Announcer (alpha 0.1.0-alpha.2)
 
 Short, passive notes about what Claude Code is doing: installs, warnings, errors and, on Sonnet, decisions and omissions Claude chooses to report. Text only. It observes; it never changes what Claude does, never asks for permission, and sends nothing anywhere.
 
@@ -7,11 +7,11 @@ Short, passive notes about what Claude Code is doing: installs, warnings, errors
 This repository is private: Claude Code needs git access to it (for example `gh auth login`).
 
 ```
-claude plugin marketplace add Omer-Arzi/announcer-release
+claude plugin marketplace add Omer-Arzi/claude-announcer
 claude plugin install announcer@announcer
 ```
 
-In a session: `/plugin marketplace add Omer-Arzi/announcer-release` then `/plugin install announcer@announcer`.
+In a session: `/plugin marketplace add Omer-Arzi/claude-announcer` then `/plugin install announcer@announcer`.
 
 ## Update, uninstall
 
