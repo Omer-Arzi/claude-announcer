@@ -1,0 +1,24 @@
+{
+  "name": "announcer",
+  "owner": {
+    "name": "Omer-Arzi"
+  },
+  "metadata": {
+    "description": "Announcer: passive, text-only, concise announcements for Claude Code (alpha)."
+  },
+  "plugins": [
+    {
+      "name": "announcer",
+      "source": "./",
+      "description": "Passive, text-only, event-driven announcements for Claude Code. Observes; never influences execution.",
+      "version": "0.1.0-alpha.1",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "notifications",
+        "announcements",
+        "passive"
+      ]
+    }
+  ]
+}
