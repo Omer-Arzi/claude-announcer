@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.4
+
+Experimental. One announcement engine now serves both sources (what Announcer observes and what Claude reports on Sonnet).
+
+- A fact and a report about the same matter become one row; a report that only restates a fact already shown is dropped; nothing is suppressed once something was resolved or corrected, and a pending note is discarded if its matter was resolved before it appeared.
+- New report kinds: milestone, warning and error. Reporting instruction revised (v3.1): it asks for a note on what a run of routine steps accomplishes, keeps omissions and warnings apart, names the tool in full, and never lets Claude leave something out of its final answer because it was announced. It is also smaller than before.
+- Failures are judged by evidence: verification, build, install, state-changing commands and environment-level errors are reported on the first occurrence, project code once it repeats, and pure inspection or navigation never. Lifecycle and resolution rows are unchanged.
+- Overhead ceiling is 4 percent including cold cache and extra tool calls.
+- Known limitations are listed in the README.
+
 ## 0.1.0-alpha.3
 
 No functional change. README rewritten as the project README (banner, status, install, what to expect, limitations).

@@ -4,12 +4,12 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** private alpha (`0.1.0-alpha.3`). English only.
+**Status:** private alpha (`0.1.0-alpha.4`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
 - No network or telemetry
-- Token overhead is measured and capped (about 0.6 to 2.9 percent on Sonnet)
+- Token overhead is measured and capped at 4 percent, cold cache and extra tool calls included (about 1 to 3.3 percent on small Sonnet tasks)
 
 ## Installation
 
@@ -28,7 +28,7 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.3`. Updates only move forward, so a rollback is published as a new, higher version.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.4`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 
@@ -38,7 +38,11 @@ Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plu
 ## Limitations
 
 - This is locally executed code. The bundle is minified, which makes it compact, not secret: minification does not prevent copying or reverse engineering, and it runs with your Claude Code privileges.
-- Paraphrases can slip past duplicate detection, so a row may repeat what Claude just said.
+- Paraphrases can slip past duplicate detection, so a row may repeat what Claude just said or what a runtime row already showed.
+- Claude (Sonnet) reports discoveries, choices and omissions well but rarely announces ordinary progress on tasks of a few minutes; whether it does on long missions is not yet known.
+- Some announcements cost an extra model step (about 1 in 4 calls on small tasks in testing); this counts against the 4 percent ceiling and is being measured in real use.
+- Failure reporting is judged from the kind of command and error, not from consequences: a failed git commit is shown on its first occurrence, next to Claude's own explanation, and a failing project script is shown once it repeats.
+- Announcements are drawn by the interface and are not kept in the session transcript.
 - Alpha: expect rough edges.
 
 ## License
