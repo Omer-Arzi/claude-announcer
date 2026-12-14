@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.5
+
+Experimental. Presentation and wording changes; the engine and the rules for what is reported are unchanged.
+
+- The tool's own rows are no longer shown: you see the announcement, not the raw `announce` call, its arguments or its `ok`. Only this tool is affected; every other tool call and Claude's own messages are drawn as before. ctrl+o still shows everything.
+- A new look: one compact block per announcement, indented, with the header directly above the message, no blank line inside, a muted bullhorn symbol before the header and the quote bar on every wrapped line. Every category is labelled in the header, progress included.
+- Shorter notes: Claude is asked for one short sentence by default (two or three only when needed), leading with the development, without parentheses, file paths or implementation detail. The instruction is slightly shorter than before. In testing, notes averaged 122 characters instead of 168 and none had more than one sentence.
+- No change to the 4 percent overhead ceiling. Measured announcement overhead is about 0.6 to 2.8 percent on small Sonnet tasks; in two longer test tasks Claude took more steps with the plugin loaded, which is not established as caused by the plugin (see the README limitations).
+- Known limitations are listed in the README, including that an update needs a new session.
+
 ## 0.1.0-alpha.4
 
 Experimental. One announcement engine now serves both sources (what Announcer observes and what Claude reports on Sonnet).
