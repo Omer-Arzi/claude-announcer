@@ -4,7 +4,7 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** private alpha (`0.1.0-alpha.5`). English only.
+**Status:** experimental alpha (`0.1.0-alpha.5`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
@@ -13,7 +13,7 @@ A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), b
 
 ## Installation
 
-This repository is private: git must be authenticated with access to it (for example `gh auth login`).
+This repository is public: no account or token is needed to install. Claude Code and git must be installed.
 
 ```sh
 claude plugin marketplace add Omer-Arzi/claude-announcer
@@ -37,7 +37,7 @@ Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plu
 
 ## Limitations
 
-- This is locally executed code. The bundle is minified, which makes it compact, not secret: minification does not prevent copying or reverse engineering, and it runs with your Claude Code privileges.
+- Only the built bundle is published here; the development source is kept in a separate private repository. This is locally executed code. The bundle is minified, which makes it compact, not secret: minification does not prevent copying or reverse engineering, and it runs with your Claude Code privileges.
 - Paraphrases can slip past duplicate detection, so a row may repeat what Claude just said or what a runtime row already showed.
 - Claude (Sonnet) reports discoveries, choices and omissions well but rarely announces ordinary progress on tasks of a few minutes; whether it does on long missions is not yet known.
 - In some longer test tasks Claude took a few more steps with the plugin loaded than without (about 10 to 20 percent more in two of nine scenarios, none of them caused by an announcement call); whether this is the plugin or chance is not established and is being measured in real use.
