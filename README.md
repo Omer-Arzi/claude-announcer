@@ -4,7 +4,7 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** experimental alpha (`0.1.0-alpha.6`). English only.
+**Status:** experimental alpha (`0.1.0-alpha.7`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
@@ -14,6 +14,8 @@ A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), b
 ## What it looks like
 
 Each announcement is a compact block: a muted `Announcer · <category>` header, a quote bar and one short sentence in the category's color. The label is always written out, so color is never the only signal.
+
+When the row comes from a command run by a subagent (a task Claude delegated through the Agent tool), the header also names it, for example `Announcer · error · Fix failing test`: the short description Claude gave the task, or the agent type, shortened to 24 characters (`subagent` when no usable name is known). Rows from Claude's own commands carry no name.
 
 <img src="assets/categories.png" alt="Announcer rows for all nine categories: progress, deliberation, decision, environment, milestone, warning, error, omission and resolved." width="760">
 
@@ -48,11 +50,12 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.6`. Updates only move forward, so a rollback is published as a new, higher version.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.7`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 
 - **Every model:** a muted, labelled row for a package installed, a deprecation or compatibility warning, a failing install, build or test, and a correction when one resolves. An error still unresolved when the session ends is announced then; a failure that is quickly retried stays silent. Routine commands stay silent and what Claude already said is not repeated.
+- **Subagents:** the same rows appear for a subagent's own commands, named as described above. Subagents do not announce on their own.
 - **Sonnet only (experimental):** Claude may also announce progress, a trade-off, a significant decision or something it leaves out, through a display-only `announce` tool. Haiku, Opus and other models do not get it.
 
 ## Limitations
@@ -64,6 +67,7 @@ Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plu
 - Some announcements cost an extra model step (about 1 in 4 calls on small tasks in testing); this counts against the 4 percent ceiling and is being measured in real use.
 - Failure reporting is judged from the kind of command and error, not from consequences: a failed git commit is shown on its first occurrence, next to Claude's own explanation, and a failing project script is shown once it repeats.
 - Announcements are drawn by the interface and are not kept in the session transcript.
+- To name a subagent, Announcer reads the session's list of agents once per subagent, only each agent's description and type; it never starts, stops or changes an agent.
 - After an update, reloading plugins in a running session leaves the session with a mix of old and new: the old instruction text, with the new tool definition once the model is switched. Start a new session (or run /clear) to get everything new. Compaction applies it too (documented, not tested).
 - Alpha: expect rough edges.
 

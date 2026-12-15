@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.7
+
+Experimental. Rows that come from a subagent's commands now say which subagent they belong to. What is announced, when, and the reporting instruction are unchanged from alpha.6.
+
+- When Claude delegates work to a subagent, the rows Announcer shows for that subagent's commands (an install, a deprecation, a failure and its "now succeeds") now carry the subagent's name after the category, for example `Announcer · error · Fix failing test`. Before, they looked exactly like Claude's own and you could not tell whose command it was.
+- The name is the short description Claude gave the task, or the agent type if there is none, shortened to 24 characters. A name that holds anything that looks like a secret is not used; the row then says `subagent`. Rows from Claude's own commands look as before.
+- To find the name, Announcer reads the session's list of agents once per subagent (only each agent's description and type). It never starts, stops or changes an agent, makes no model call, and sends nothing anywhere.
+- Subagents themselves still do not announce on their own; this release only labels the rows shown for their commands.
+- Known limitations are listed in the README, including that an update needs a new session.
+
 ## 0.1.0-alpha.6
 
 Experimental. Fixes to the rows Announcer shows when a shell command fails or later succeeds, and pictures in the README. The reporting instruction and everything else are unchanged.
