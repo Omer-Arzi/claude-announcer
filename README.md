@@ -4,7 +4,7 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** experimental alpha (`0.1.0-alpha.5`). English only.
+**Status:** experimental alpha (`0.1.0-alpha.6`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
@@ -48,7 +48,7 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.5`. Updates only move forward, so a rollback is published as a new, higher version.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.6`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 

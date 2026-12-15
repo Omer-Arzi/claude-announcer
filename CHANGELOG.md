@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+Experimental. Fixes to the rows Announcer shows when a shell command fails or later succeeds, and pictures in the README. The reporting instruction and everything else are unchanged.
+
+- A failed command is named by what it actually ran. Before, in a project where Claude starts every command with `cd <folder> &&`, every failure was labelled with that `cd`, so unrelated commands looked like one command failing and then succeeding.
+- A failure row says why when the error output names a reason, for example `npm test` failed (exit 1): 3 tests in the economy module. The reason is shortened and left out if it holds a path or anything that looks like a secret.
+- "Now succeeds" appears only when the very same command, with the same flags and arguments, is seen to succeed. A different command in the same project no longer produces a false "now succeeds".
+- When one call chains several commands, the row shows what ran, because the exit code does not say which step failed.
+- The README now shows what the rows look like, with a legend of the nine categories and their colors.
+- Known limitations are listed in the README, including that an update needs a new session.
+
 ## 0.1.0-alpha.5
 
 Experimental. Presentation and wording changes; the engine and the rules for what is reported are unchanged.
