@@ -11,6 +11,26 @@ A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), b
 - No network or telemetry
 - Token overhead is measured and capped at 4 percent, cold cache and extra tool calls included (announcements themselves cost about 0.6 to 2.8 percent on small Sonnet tasks; see the limitations for extra steps)
 
+## What it looks like
+
+Each announcement is a compact block: a muted `Announcer · <category>` header, a quote bar and one short sentence in the category's color. The label is always written out, so color is never the only signal.
+
+<img src="assets/categories.png" alt="Announcer rows for all nine categories: progress, deliberation, decision, environment, milestone, warning, error, omission and resolved." width="760">
+
+| Category | Color | Meaning | Reported by |
+| --- | --- | --- | --- |
+| **progress** | ⚪ default text | What the work is accomplishing | Claude (Sonnet only) |
+| **deliberation** | ⚪ default text | A trade-off Claude is weighing | Claude (Sonnet only) |
+| **decision** | 🔵 blue | A significant choice Claude made unasked | Claude (Sonnet only) |
+| **environment** | 🟣 purple | A package installed or removed | The plugin, on every model |
+| **milestone** | 🟢 green | A meaningful part of the work is done | Claude (Sonnet only) |
+| **warning** | 🟡 yellow | A risk or limitation, such as a deprecated or incompatible dependency | The plugin, and Claude on Sonnet |
+| **error** | 🔴 red | An attempt that failed or was abandoned | The plugin, and Claude on Sonnet |
+| **omission** | 🟠 orange | A requested item that is skipped or left incomplete | Claude (Sonnet only) |
+| **resolved** | 🟢 green | An earlier warning or error has changed | The plugin, and Claude on Sonnet |
+
+Colors come from your terminal theme, so the exact shades vary; in a terminal without color the labels still tell the categories apart.
+
 ## Installation
 
 This repository is public: no account or token is needed to install. Claude Code and git must be installed.
