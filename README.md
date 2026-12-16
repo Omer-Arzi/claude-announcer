@@ -39,11 +39,11 @@ Colors come from your terminal theme, so the exact shades vary; in a terminal wi
 
 | | Versions and platforms |
 | --- | --- |
-| **Verified** | Windows 11 (x64). 2.1.328 loads the plugin and runs its hooks. 2.1.334 is the version Announcer is developed and tested on. |
+| **Verified** | Windows 11 (x64). 2.1.328 loads the plugin and runs its hooks. 2.1.334 is the version Announcer is developed and tested on. A clean install from this repository works on both. |
 | **Verified not to work** | 2.1.327 and older. The plugin installs and shows as enabled, but Claude Code does not load its hooks module (it logs an error in the debug log), so nothing is shown. Seen directly on 2.1.299; the plugin was also rejected by `claude plugin validate` on 2.1.293, 2.1.310, 2.1.321, 2.1.326 and 2.1.327. |
 | **Not tested (assumed)** | 2.1.329 to 2.1.333 (they accept the plugin in validation only) and versions newer than 2.1.334. macOS, Linux, WSL, Claude Desktop and the VS Code extension panel: the same requirement is assumed to hold there, but none of them was tested. |
 
-The plugin manifest declares this range. Claude Code 2.1.323 and newer read it and should refuse to install the plugin on a version below 2.1.328 (documented by Claude Code, not yet observed for this plugin); older versions ignore it, so check your version yourself.
+The plugin manifest declares this range. Claude Code 2.1.323 and newer read it: on 2.1.326 the published plugin was refused with `needs Claude Code >=2.1.328, this is 2.1.326` (observed). Installing from a local folder skips that check. Older versions ignore the range (2.1.299 installs the plugin, which then does not load), so check your version yourself.
 
 ## Installation
 
