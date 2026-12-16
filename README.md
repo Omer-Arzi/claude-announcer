@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/announcer.png" alt="Claude Announcer: real-time, concise updates for Claude Code." width="100%">
+  <img src="assets/announcer.webp" alt="Claude Announcer: real-time, concise updates for Claude Code." width="100%">
 </p>
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
