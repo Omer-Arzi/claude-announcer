@@ -4,7 +4,7 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** experimental alpha (`0.1.0-alpha.7`). English only.
+**Status:** experimental alpha (`0.1.0-alpha.8`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
@@ -13,11 +13,11 @@ A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), b
 
 ## What it looks like
 
-Each announcement is a compact block: a muted `Announcer · <category>` header, a quote bar and one short sentence in the category's color. The label is always written out, so color is never the only signal.
+Each announcement is a compact block: a muted header (`◂)) Announcer · <category>`, where `◂))` is a small sound-wave symbol in the same gray), a quote bar and one short sentence in the category's color. The label is always written out, so color is never the only signal.
 
-When the row comes from a command run by a subagent (a task Claude delegated through the Agent tool), the header also names it, for example `Announcer · error · Fix failing test`: the short description Claude gave the task, or the agent type, shortened to 24 characters (`subagent` when no usable name is known). Rows from Claude's own commands carry no name.
+When the row comes from a command run by a subagent (a task Claude delegated through the Agent tool), the header also names it, for example `◂)) Announcer · error · Fix failing test`: the short description Claude gave the task, or the agent type, shortened to 24 characters (`subagent` when no usable name is known). Rows from Claude's own commands carry no name.
 
-<img src="assets/categories.png" alt="Announcer rows for all nine categories: progress, deliberation, decision, environment, milestone, warning, error, omission and resolved." width="760">
+<img src="assets/categories.png" alt="Announcer rows for all nine categories (progress, deliberation, decision, environment, milestone, warning, error, omission and resolved), followed by an error row from a subagent&#39;s command, whose header names the subagent: Announcer · error · Fix failing test." width="760">
 
 | Category | Color | Meaning | Reported by |
 | --- | --- | --- | --- |
@@ -32,6 +32,18 @@ When the row comes from a command run by a subagent (a task Claude delegated thr
 | **resolved** | 🟢 green | An earlier warning or error has changed | The plugin, and Claude on Sonnet |
 
 Colors come from your terminal theme, so the exact shades vary; in a terminal without color the labels still tell the categories apart.
+
+## Requirements
+
+**Claude Code 2.1.328 or newer.** Check with `claude --version`.
+
+| | Versions and platforms |
+| --- | --- |
+| **Verified** | Windows 11 (x64). 2.1.328 loads the plugin and runs its hooks. 2.1.334 is the version Announcer is developed and tested on. |
+| **Verified not to work** | 2.1.327 and older. The plugin installs and shows as enabled, but Claude Code does not load its hooks module (it logs an error in the debug log), so nothing is shown. Seen directly on 2.1.299; the plugin was also rejected by `claude plugin validate` on 2.1.293, 2.1.310, 2.1.321, 2.1.326 and 2.1.327. |
+| **Not tested (assumed)** | 2.1.329 to 2.1.333 (they accept the plugin in validation only) and versions newer than 2.1.334. macOS, Linux, WSL, Claude Desktop and the VS Code extension panel: the same requirement is assumed to hold there, but none of them was tested. |
+
+The plugin manifest declares this range. Claude Code 2.1.323 and newer read it and should refuse to install the plugin on a version below 2.1.328 (documented by Claude Code, not yet observed for this plugin); older versions ignore it, so check your version yourself.
 
 ## Installation
 
@@ -50,7 +62,7 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.7`. Updates only move forward, so a rollback is published as a new, higher version.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.8`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 

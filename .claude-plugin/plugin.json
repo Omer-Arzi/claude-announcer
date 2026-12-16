@@ -1,9 +1,12 @@
 {
   "name": "announcer",
-  "version": "0.1.0-alpha.7",
+  "version": "0.1.0-alpha.8",
   "description": "Passive, text-only, event-driven announcements for Claude Code. Observes; never influences execution.",
   "author": {
     "name": "Omer-Arzi"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "claude-code": ">=2.1.328"
+  }
 }

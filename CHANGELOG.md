@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.8
+
+Experimental. The small symbol before "Announcer" is now `◂))`, made of ordinary characters that fonts on every platform have. What is announced, when, and the reporting instruction are unchanged from alpha.7.
+
+- The symbol in front of each row's header is now `◂))` in the same muted gray, with one space before "Announcer". The previous symbol (a bullhorn) is missing from Apple's fonts, so it showed nothing on iOS, for example in a terminal inside VS Code there.
+- The README screenshot shows the new symbol, the nine categories and one row from a subagent's command, whose header names the subagent.
+- Announcer now needs Claude Code 2.1.328 or newer and says so in its manifest and README. On older versions it installed and showed as enabled but did not load, so it showed nothing. The README lists what was verified and what was only assumed.
+- The new symbol was checked in a real Claude Code session on Windows (read back through a terminal emulator); it has not yet been checked on iOS or macOS.
+- An update needs a new Claude Code session; see the README.
+
 ## 0.1.0-alpha.7
 
 Experimental. Rows that come from a subagent's commands now say which subagent they belong to. What is announced, when, and the reporting instruction are unchanged from alpha.6.
