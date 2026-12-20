@@ -1,6 +1,6 @@
 {
   "name": "announcer",
-  "version": "0.1.0-alpha.9",
+  "version": "0.1.0-alpha.10",
   "description": "Passive, text-only, event-driven announcements for Claude Code. Observes; never influences execution.",
   "author": {
     "name": "Omer-Arzi"

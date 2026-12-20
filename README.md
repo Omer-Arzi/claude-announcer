@@ -4,7 +4,7 @@
 
 A passive, text-only plugin for [Claude Code](https://claude.com/claude-code), built on its function-hooks ("Mods") API. It shows short one-line announcements of notable events (installs, warnings, errors, and on Sonnet decisions and omissions) without changing the session.
 
-**Status:** experimental alpha (`0.1.0-alpha.9`). English only.
+**Status:** experimental alpha (`0.1.0-alpha.10`). English only.
 
 - Passive: never rewrites, blocks or delays events
 - No extra model calls
@@ -62,7 +62,7 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.9`. Updates only move forward, so a rollback is published as a new, higher version.
+Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plugin install announcer@announcer`. Releases are tagged; to pin one, add `Omer-Arzi/claude-announcer#v0.1.0-alpha.10`. Updates only move forward, so a rollback is published as a new, higher version.
 
 ## What to expect
 
@@ -78,7 +78,7 @@ Inside a session: `/plugin marketplace add Omer-Arzi/claude-announcer` and `/plu
 - In some longer test tasks Claude took a few more steps with the plugin loaded than without (about 10 to 20 percent more in two of nine scenarios, none of them caused by an announcement call); whether this is the plugin or chance is not established and is being measured in real use.
 - Some announcements cost an extra model step (about 1 in 4 calls on small tasks in testing); this counts against the 4 percent ceiling and is being measured in real use.
 - Failure reporting is judged from the kind of command and error, not from consequences: a failed git commit is shown on its first occurrence, next to Claude's own explanation, and a failing project script is shown once it repeats.
-- Announcements are drawn by the interface and are not kept in the session transcript.
+- Announcements are drawn by the interface and are not kept in the session transcript. In the terminal, `Ctrl+O` keeps the formatted announcement visible and hides its tool call and acknowledgement.
 - To name a subagent, Announcer reads the session's list of agents once per subagent, only each agent's description and type; it never starts, stops or changes an agent.
 - After an update, reloading plugins in a running session leaves the session with a mix of old and new: cached instructions or tools may still reflect the previous version. Start a new session (or run /clear) to get everything new. Compaction applies it too (documented, not tested).
 - The model-switch warning is designed for a local Claude Code terminal. The browser at claude.ai/code does not inherit plugins from your local installation.

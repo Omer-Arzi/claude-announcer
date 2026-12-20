@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.10
+
+Experimental pre-release. Announcer notifications keep their usual layout in the detailed transcript opened with `Ctrl+O`. The `announce` call and its acknowledgement stay hidden, so each notification appears once. Other tools still expand as usual.
+
 ## 0.1.0-alpha.9
 
 Experimental pre-release.
