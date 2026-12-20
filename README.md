@@ -45,9 +45,10 @@ Announcements use a compact, labeled header and a short message. Colors follow y
 ## Features & model support
 
 - **All models:** automatic alerts for notable command results. Routine commands and quickly resolved failures generally stay silent; pending reportable errors can also appear when the session ends.
-- **Sonnet only (experimental):** contextual reports via a display-only `announce` tool, including additional warnings, errors and resolutions. Reporting has no fixed interval.
-- **Subagents:** automatic alerts include a short task name. Subagents do not generate contextual reports themselves.
-- **Model switching:** automatic alerts remain active. After switching to Sonnet, start a new conversation or run `/compact` if contextual reports do not resume.
+- **Sonnet only (experimental):** the main agent can send contextual reports through the display-only `announce` tool, including decisions, omissions, warnings, and resolutions. Reporting has no fixed interval.
+- **Subagent command alerts (all models):** when a subagent runs a command that triggers an automatic alert, the header includes its short task name. For example, a failed test can appear as `Announcer · error · Run failing tests`, including on Opus and Haiku.
+- **Subagent-authored reports:** independent updates from subagents about findings or progress are experimental and disabled in `0.1.0`.
+- **Model switching:** Announcer stays silent when you switch models, and automatic alerts remain active. After switching to Sonnet, start a new conversation or run `/compact` if contextual reports do not resume.
 
 ## Compatibility
 
