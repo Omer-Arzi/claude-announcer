@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.9
+
+Experimental pre-release.
+
+- Switching to or from Sonnet uses the standard Announcer warning layout in the terminal. Announcer no longer forces a prompt-cache rewrite when its tool availability changes.
+- After switching back to Sonnet, start a new session or run `/compact` if Sonnet reports have not resumed. Automatic alerts remain available across model switches.
+- The update also includes the smaller README banner.
+
 ## 0.1.0-alpha.8
 
 Experimental. The small symbol before "Announcer" is now `◂))`, made of ordinary characters that fonts on every platform have. What is announced, when, and the reporting instruction are unchanged from alpha.7.
