@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0
+
+Announcer's first stable release. Requires Claude Code 2.1.328 or newer.
+
+- Automatic command alerts remain available on Sonnet, Opus, and Haiku, including attribution for commands run by subagents.
+- Sonnet reports are limited to 60 per rolling hour. Long sessions can resume reporting as earlier reports age out of the window.
+- Switching models is silent in Announcer. The main agent's contextual reports remain available on Sonnet.
+- Update the plugin, then start a new Claude Code session.
+
 ## 0.1.0-alpha.10
 
 Experimental pre-release. Announcer notifications keep their usual layout in the detailed transcript opened with `Ctrl+O`. The `announce` call and its acknowledgement stay hidden, so each notification appears once. Other tools still expand as usual.

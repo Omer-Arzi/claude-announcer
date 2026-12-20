@@ -11,7 +11,7 @@ Announcer is a lightweight, text-only plugin for [Claude Code](https://claude.co
 - Labeled alerts for subagent commands.
 - No network requests, telemetry or independent model API calls.
 
-**Status:** experimental alpha (`0.1.0-alpha.10`). English only.
+**Version:** `0.1.0`. English only.
 
 ## Installation
 
@@ -51,7 +51,7 @@ Announcements use a compact, labeled header and a short message. Colors follow y
 
 ## Compatibility
 
-Tested on Windows (Claude Code 2.1.328 and 2.1.334; installation and rendering tests on 2.1.345) and in a live macOS VS Code terminal session. Linux, WSL, Claude Desktop and the VS Code extension chat panel are unverified.
+Windows Terminal was tested on Windows 11 with Claude Code 2.1.334 during preparation for this release. Earlier alpha builds were also checked in a macOS VS Code integrated terminal. Linux, WSL, Claude Desktop and the VS Code extension chat panel are unverified.
 
 Older versions may appear to install successfully but fail to load the hooks. Cloud sessions at claude.ai/code do not inherit locally installed plugins.
 
@@ -73,7 +73,7 @@ claude plugin uninstall announcer@announcer
 claude plugin marketplace remove announcer
 ```
 
-To pin a release, use `claude plugin marketplace add Omer-Arzi/claude-announcer#v0.1.0-alpha.10`. Updates move forward only.
+To pin a release, use `claude plugin marketplace add Omer-Arzi/claude-announcer#v0.1.0`. Updates move forward only.
 
 ## Known limitations
 
